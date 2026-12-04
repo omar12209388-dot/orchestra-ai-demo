@@ -4,6 +4,6 @@ RUN useradd -m -u 1000 user
 USER user
 ENV PATH=/home/user/.local/bin:$PATH ORCHESTRA_DB=/tmp/orchestra.db
 WORKDIR /home/user/app
-COPY --chown=user project.tgz .
-RUN tar xzf project.tgz && pip install --no-cache-dir -r requirements.txt
+COPY --chown=user project.b64 .
+RUN base64 -d project.b64 | tar xz && pip install --no-cache-dir -r requirements.txt
 CMD ["sh","-c","rm -f /tmp/orchestra.db && python -m app.seed && python -c 'from app import seed; seed.demo_data()' && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
