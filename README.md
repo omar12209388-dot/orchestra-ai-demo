@@ -1,5 +1,7 @@
 # ORCHESTRA AI (demo)
 
+![ORCHESTRA AI Operating Rooms screen, with the not-a-medical-device / synthetic-data banner across the top](orchestra-operating-rooms.png)
+
 Operating room and anesthesia workflow platform with a rule-based clinical AI safety auditor.
 
 **Operational and educational support only. Not a medical device. Synthetic data only. Do not enter or upload anything real.** Data resets whenever the server restarts.
